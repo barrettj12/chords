@@ -15,7 +15,14 @@ import (
 	"github.com/barrettj12/chords/src/dblayer"
 	"github.com/barrettj12/chords/src/util"
 	c "github.com/barrettj12/collections"
+	"golang.org/x/text/unicode/norm"
 )
+
+func suggestSongID(title string) string {
+	// Separate accents so MakeID's ASCII filter keeps the base letters.
+	// Only normalize new suggestions, not existing artist or album IDs.
+	return util.MakeID(norm.NFD.String(title))
+}
 
 // Interactively add a new song to the local DB.
 //
@@ -34,7 +41,7 @@ func new(st state, args []string) {
 		}
 	}
 
-	id := util.MakeID(songName)
+	id := suggestSongID(songName)
 	fmt.Printf("Suggested ID: %s\n", id)
 	idResp := promptf(s, "ID (enter to use default): ")
 	if idResp != "" {
