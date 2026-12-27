@@ -11,6 +11,7 @@ require (
 	github.com/99designs/gqlgen v0.17.39
 	github.com/barrettj12/collections v0.0.0-20230319072748-9bd971ac9abc
 	github.com/vektah/gqlparser/v2 v2.5.10
+	golang.org/x/text v0.9.0
 )
 
 require (
@@ -44,7 +45,6 @@ require (
 	go.etcd.io/bbolt v1.3.7 // indirect
 	golang.org/x/mod v0.10.0 // indirect
 	golang.org/x/sys v0.8.0 // indirect
-	golang.org/x/text v0.9.0 // indirect
 	golang.org/x/tools v0.9.3 // indirect
 )
 
